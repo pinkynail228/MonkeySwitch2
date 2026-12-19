@@ -26,7 +26,7 @@
 5. Собственный `prod.keys`, полученный на этой Switch 1.
 6. Распакованная папка прошивки Switch 2 **23.0.1** с `.cnmt`, `.cnmt.nca` и `.nca`.
 7. Carrier-игра на Switch 2 с поддержкой *Match Version with Local Users*:
-   - рекомендованный upstream-вариант для Switch 1 server: **Mario Kart 8 Deluxe**;
+   - наиболее проверенный upstream-вариант для Switch 1 server: **Mario Kart 8 Deluxe**;
    - Civ 7 Switch 1 physical 1.0.0 можно указать в `config.ini`, но эта конкретная Switch 1 + Civ carrier комбинация отдельно не подтверждена в upstream HOWTO.
 
 Для Switch 1 standalone **не нужны** ни дамп прошивки Switch 1, ни `PC_SERVER`, ни `SWITCH2_INSTALLER`.
@@ -92,7 +92,7 @@ shasum -a 256 /path/to/nx2-local-updater.nro
 
 ## 5. Carrier: выбрать один вариант
 
-### Вариант A — Mario Kart 8 Deluxe, рекомендованный
+### Вариант A — Mario Kart 8 Deluxe, наиболее проверенный
 
 `config.ini` не нужен. Значения по умолчанию:
 

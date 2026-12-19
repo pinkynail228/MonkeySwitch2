@@ -26,7 +26,7 @@ A firmware update can damage the console or its data. Do not remove power while 
 5. Your own `prod.keys`, dumped from that Switch 1.
 6. An extracted Switch 2 **23.0.1** firmware folder containing `.cnmt`, `.cnmt.nca`, and `.nca` files.
 7. A carrier game on the Switch 2 supporting *Match Version with Local Users*:
-   - the recommended upstream Switch 1-server option is **Mario Kart 8 Deluxe**;
+   - the best-verified upstream Switch 1-server option is **Mario Kart 8 Deluxe**;
    - Civ 7 Switch 1 physical 1.0.0 can be specified in `config.ini`, but that specific Switch 1 + Civ carrier combination is not separately confirmed in the upstream HOWTO.
 
 The Switch 1 standalone route needs **neither** a Switch 1 firmware dump nor `PC_SERVER` or `SWITCH2_INSTALLER`.
@@ -92,7 +92,7 @@ Classic Lockpick_RCM may lack key generations 13–16. For Switch 1 HOS 20.0.0+,
 
 ## 5. Carrier: choose one option
 
-### Option A — Mario Kart 8 Deluxe, recommended
+### Option A — Mario Kart 8 Deluxe, best-verified
 
 No `config.ini` is needed. Defaults:
 

@@ -6,6 +6,94 @@ A practical guide to configuring your own Nintendo Switch 2 with Civ-Autoloader 
 
 > **Project status:** experimental toolchain. Compatibility with every game, freedom from bans/bricks, and data safety cannot be guaranteed. Make backups and change only one variable at a time.
 
+## Frequently asked questions
+
+<details>
+<summary><strong>Do I need internet access or a connection to Nintendo servers?</strong></summary>
+
+No. Do not connect the console to Nintendo services or restore internet access for updating or launching. Before updating a stock Switch 2, delete every saved Wi-Fi network. `N-Hole` has no internet uplink and does not forward traffic outside.
+
+</details>
+
+<details>
+<summary><strong>What should I do after fully powering off the console?</strong></summary>
+
+Run Stage 2 once after each full power cycle:
+
+1. Insert the microSD and power on the console.
+2. Launch Civ 7.
+3. Choose **Load Game → `XSTRIG.Civ7Save`**.
+4. Wait for `kaiHEN booted` / `Autoloader finished` and a green 100%.
+5. Fully close Civ 7.
+6. Hold **R** over a suitable game until hbmenu opens.
+
+No BOOT, ESP32, or reflashing is needed for this. If the Civ 7 menu stalls without a connectivity check, power the ESP32, connect the console to `N-Hole`, and do not press BOOT. See [subsequent launches](docs/en/installation.md#subsequent-launches).
+
+</details>
+
+<details>
+<summary><strong>Do I need to repeat this after ordinary sleep?</strong></summary>
+
+Ordinary sleep is not a full power-off. Do not rerun the autoloader unnecessarily. Stage 2 is needed after a full power cycle or if the kaiHEN session was otherwise lost.
+
+</details>
+
+<details>
+<summary><strong>What is N-Hole, and does the Mac need to join it?</strong></summary>
+
+`N-Hole` is the ESP32's open Wi-Fi access point in idle mode, not a Civ 7 room. It helps the console complete a connectivity check without internet access. When using this mode, the Switch 2 joins `N-Hole`; the Mac does not need to. The board leaves N-Hole during installation, and the console can rejoin after the board returns to idle. See [N-Hole](docs/en/installation.md#4-what-n-hole-is-and-how-to-use-it).
+
+</details>
+
+<details>
+<summary><strong>Do I need to press BOOT or flash the ESP32 every time?</strong></summary>
+
+No. A short BOOT press is only needed for the initial autoloader-save installation. Do not press it during an ordinary `Load Game`. Flashing is only for recovery or an intentional firmware change; a full erase requires repeating the BOOT save installation.
+
+</details>
+
+<details>
+<summary><strong>Are saves affected?</strong></summary>
+
+Yes: installing `XSTRIG.Civ7Save` **replaces every Civ 7 single-player save**. Back them up first. Saves from games running through N Launcher Direct Loader are stored separately in `/switch/n-launcher/<title-id>/save/`; this is neither Nintendo Cloud nor automatic synchronization with another console.
+
+</details>
+
+<details>
+<summary><strong>How do I open hbmenu, and what is a host?</strong></summary>
+
+After the autoloader finishes, close Civ 7, hold **R** before launching the chosen game, and keep holding it until hbmenu appears. If the game opens normally, retry. The first launch sometimes captures only policy. For N Launcher Direct Loader, the game over which hbmenu is opened becomes the host and affects available memory and services.
+
+</details>
+
+<details>
+<summary><strong>Where should games be copied, and how do I refresh the list?</strong></summary>
+
+Use NS2xUSBDirect over USB and the shared `/nx2-flow/games/` folder. In N Launcher, choose **− → Folder**, select that folder, and use **X → Refresh** if needed. After a large transfer, verify the exact path and size instead of downloading the file back merely to hash it. See [USB transfers](docs/en/storage-and-usb.md).
+
+</details>
+
+<details>
+<summary><strong>Which loader should I use for Switch 2 and Switch 1?</strong></summary>
+
+For native Switch 2 NUP files, start with **N Launcher → Direct Loader → Automatic memory**. Switch 1 NSP/XCI/NSZ and `01...` NUP files use **LayeredFS + a compatible Switch 1 donor**. After a Switch 1 LayeredFS game, reopen N Launcher before launching the donor. nx2-flow crashes have a [separate procedure](docs/en/troubleshooting.md#nx2-flow-layeredfs-crash-or-black-screen).
+
+</details>
+
+<details>
+<summary><strong>Can I install Civ-Autoloader on a stock 22.x console?</strong></summary>
+
+The target console must run **23.0.1**. For a stock 22.x system, use the separate [update guide through a CFW Switch 1](docs/en/firmware-update.md). Upstream confirms 22.5.0 → 23.0.1, not every 22.x version. The update itself needs neither an ESP32 nor internet access.
+
+</details>
+
+<details>
+<summary><strong>Is this safe, and does it rule out bans or bricks?</strong></summary>
+
+No such guarantee exists. Do not close the game or reboot while the exploit is running. Actions for `STATE IS SAFE TO RESTART`, `STATE IS UNSAFE`, and `STATE IS UNKNOWN` differ; read the official [BRICK_RISKS.md](https://github.com/SeanHeuc/Civ-Autoloader/blob/main/BRICK_RISKS.md) beforehand. Do not update working components without separate verification and a rollback plan.
+
+</details>
+
 ## Start here
 
 If the target Switch 2 is stock and still runs 22.x, first read [updating to 23.0.1 through a CFW Switch 1](docs/en/firmware-update.md). If the system is already on 23.0.1, skip that stage.
