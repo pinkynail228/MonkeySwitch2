@@ -53,13 +53,6 @@ No. A short BOOT press is only needed for the initial autoloader-save installati
 </details>
 
 <details>
-<summary><strong>Are saves affected?</strong></summary>
-
-Yes: installing `XSTRIG.Civ7Save` **replaces every Civ 7 single-player save**. Back them up first. Saves from games running through N Launcher Direct Loader are stored separately in `/switch/n-launcher/<title-id>/save/`; this is neither Nintendo Cloud nor automatic synchronization with another console.
-
-</details>
-
-<details>
 <summary><strong>How do I open hbmenu, and what is a host?</strong></summary>
 
 After the autoloader finishes, close Civ 7, hold **R** before launching the chosen game, and keep holding it until hbmenu appears. If the game opens normally, retry. The first launch sometimes captures only policy. For N Launcher Direct Loader, the game over which hbmenu is opened becomes the host and affects available memory and services.

@@ -53,13 +53,6 @@ BOOT, ESP32 и перепрошивка для этого не нужны. Ес�
 </details>
 
 <details>
-<summary><strong>Затрагиваются ли сохранения?</strong></summary>
-
-Да: установка `XSTRIG.Civ7Save` **заменяет все одиночные сохранения Civ 7**. Сделайте резервную копию заранее. Сохранения игр через N Launcher Direct Loader находятся отдельно в `/switch/n-launcher/<title-id>/save/`; это не Nintendo Cloud и не автоматическая синхронизация с другой консолью.
-
-</details>
-
-<details>
 <summary><strong>Как открыть hbmenu и что такое host?</strong></summary>
 
 После завершения autoloader закройте Civ 7, зажмите **R** перед запуском выбранной игры и держите до hbmenu. Если открылась сама игра, повторите. Первый запуск иногда захватывает только policy. Для N Launcher Direct Loader игра, над которой открыт hbmenu, становится host и влияет на память и сервисы.
