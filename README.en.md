@@ -8,6 +8,8 @@ A practical guide to configuring your own Nintendo Switch 2 with Civ-Autoloader 
 
 ## Start here
 
+If the target Switch 2 is stock and still runs 22.x, first read [updating to 23.0.1 through a CFW Switch 1](docs/en/firmware-update.md). If the system is already on 23.0.1, skip that stage.
+
 1. [Preparation, ESP32 flashing, and kaiHEN installation](docs/en/installation.md)
 2. [exFAT and USB file transfers](docs/en/storage-and-usb.md)
 3. [Launching games with N Launcher and nx2-flow](docs/en/games.md)
@@ -56,7 +58,7 @@ N Launcher → Direct Loader → Automatic memory
 
 `N-Hole` is the ESP32's open Wi-Fi access point in idle mode, not a Civ 7 game room. The Switch 2 can join it for the offline connectivity check; the Mac does not need to join. BOOT is tapped briefly and only for save installation. Subsequent `Load Game` launches are offline and do not wait for a network or another BOOT installation. See [N-Hole and installation](docs/en/installation.md#4-what-n-hole-is-and-how-to-use-it).
 
-The ESP32 is not physically connected to the Switch 2. Internet access is unnecessary, but airplane mode must be off.
+The ESP32 is not physically connected to the Switch 2. Internet access is unnecessary, but airplane mode must be off. Installing `XSTRIG.Civ7Save` **replaces every Civ 7 single-player save**; back them up and do not choose `Load Game` in the same game session after writing.
 
 ## Safety rules
 

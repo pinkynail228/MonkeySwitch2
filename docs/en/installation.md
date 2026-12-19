@@ -6,13 +6,13 @@ This section describes a clean installation. If kaiHEN already launches through 
 
 ## 1. Requirements
 
-- A Nintendo Switch 2 with a compatible system version; the reference test used FW 23.0.1.
+- Nintendo Switch 2: this Civ-Autoloader build supports the target console **only on FW 23.0.1**. For a stock 22.x system, first see [updating through a Switch 1](firmware-update.md); that is not part of the ESP32 installation.
 - A physical Civ 7 for Switch 1, version 1.0.0.
 - ESP32-S3-DevKitC-1 N16R8: 16 MB flash and 8 MB PSRAM.
 - A USB-C data cable.
 - A microSD card the console is known to read. If exFAT is unconfirmed, start with FAT32.
 - A Mac with Python 3.10+ and `esptool`.
-- Your own `prod.keys`. Never download or publish somebody else's keys.
+- Your own `prod.keys`, dumped from your **Switch 1** for the ESP32 installation. Never download or publish somebody else's keys.
 
 See the [reference](reference.md) for pinned versions and links.
 
@@ -99,9 +99,11 @@ If writing has already completed with `Hash of data verified` but the board did 
 - If you use N-Hole for the connectivity check, **the Switch 2 itself** joins it through the console's Wi-Fi settings. The Mac does not need to join; doing so is only useful for separate services on the same local network.
 - Do not use a phone hotspot, home internet, or SIM cards for this.
 - The ESP32 receives USB power but **does not physically connect to the Switch 2**.
-- After a short BOOT press, the board leaves N-Hole and joins the Civ 7 lobby. The `N-Hole` Wi-Fi network temporarily disappearing during installation is expected.
+- After a short BOOT press, the board leaves N-Hole and joins the Civ 7 lobby. The `N-Hole` Wi-Fi network temporarily disappearing during installation is expected. Once the board returns to idle, the console can rejoin N-Hole.
 
 ### Initial persistent-save installation
+
+> **Installation replaces every Civilization VII single-player save with one `XSTRIG.Civ7Save`.** Back them up using an available method beforehand. If existing saves matter and have not been copied, do not continue.
 
 1. Insert the prepared microSD into the Switch 2.
 2. Power the ESP32 through a Mac, charger, or power bank.
@@ -127,7 +129,7 @@ If writing has already completed with `Hash of data verified` but the board did 
    Restart Civ7 then Load Game
    ```
 
-   Do not power off the console while it is writing.
+   Do not power off the console while it is writing. **Do not choose `Load Game` in the same game session:** proceeding directly to the FS stage can freeze the console.
 8. Fully close Civ 7 and launch it again.
 9. Choose **Load Game** and load:
 

@@ -37,7 +37,11 @@ The launcher also creates:
 
 **After closing a Switch 1 LayeredFS game, open N Launcher again.** This is required to finish saving and restore the donor. Do not launch the donor directly until the procedure is complete.
 
-For nx2-flow LayeredFS, similarly reopen the corresponding launcher and wait for restoration. Do not enlarge or edit donor saves manually.
+For nx2-flow LayeredFS after a normal exit, reopen nx2-flow and wait for restoration. Do not play the donor or save in it before that.
+
+**A separate nx2-flow crash/black-screen case:** the official procedure first requires launching the donor normally once with A, waiting until it displays something without playing or saving, closing it with HOME → X, then reopening it with R and starting nx2-flow for restoration. Do not apply this exception to N Launcher. See [troubleshooting](troubleshooting.md).
+
+Do not enlarge or edit donor saves manually.
 
 ## 3. N Launcher mods
 

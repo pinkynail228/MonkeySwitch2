@@ -46,7 +46,7 @@ The values below were read from the `main.npdm` of specific packages. This is a 
 | Persona 3 Reload | Native SW2, 64-bit | 64 MB | 80 MB | 64 KiB | No confirmed configuration |
 | Resident Evil Requiem | Native SW2, 64-bit | 128 MB | 40 MB | 1024 KiB | No confirmed configuration |
 
-Pokopia was transferred, but its launch is unconfirmed. Do not assign it a verified host without an actual test.
+Pokopia is documented as working in N Launcher 0.0.45 with **Mario Kart World**, including saving/loading, but no local launch was performed. Keep upstream validation separate from local verification.
 
 ## 5. Host-title comparison
 
@@ -61,6 +61,8 @@ Pokopia was transferred, but its launch is unconfirmed. Do not assign it a verif
 | Ocarina of Time | 96 / 48 MB in its own NPDM | A candidate for some games if the title itself is actually available as a host |
 
 “Covers the resources” does not mean “compatible.” Game- and loader-specific errors can occur even with ideal numbers.
+
+Sources: [N Launcher 0.0.45 compatibility](https://github.com/davidkalil10/n-launcher/blob/v0.0.45/docs/COMPATIBILITY.md), [nx2-flow measured host/NPDM table](https://github.com/Olmectron/nx2-flow/issues/5).
 
 ### Why FF7 Rebirth is not a practical recommendation for an offline console
 

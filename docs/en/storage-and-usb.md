@@ -18,7 +18,7 @@ For another console:
 
 1. Obtain read-only exFAT support diagnostics.
 2. If `has_exfat=1` and the corresponding components are present, the installer is unnecessary.
-3. If exFAT is absent, stop and separately verify the procedure for that specific system. Do not treat a prepared minimal payload as a universal tested recipe.
+3. If exFAT is absent on a stock 22.x system, first use the separately documented [update route to 23.0.1](firmware-update.md). An upstream `nx2-exfat-installer` exists for kaiHEN, but its use was not verified here. Do not treat a prepared minimal payload as a universal tested recipe.
 4. Before formatting, prepare a backup and a FAT32 rollback path.
 
 ## 2. Formatting a card on macOS

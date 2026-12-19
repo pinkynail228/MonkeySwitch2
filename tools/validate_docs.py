@@ -21,6 +21,7 @@ EXPECTED_DOCS = {
     "troubleshooting.md",
     "compatibility.md",
     "reference.md",
+    "firmware-update.md",
 }
 
 
@@ -78,7 +79,7 @@ def main() -> int:
             print(f"- {error}", file=sys.stderr)
         return 1
 
-    print(f"OK: {len(files)} Markdown files, 7 Russian + 7 English guides")
+    print(f"OK: {len(files)} Markdown files, {len(EXPECTED_DOCS)} Russian + {len(EXPECTED_DOCS)} English guides")
     print("OK: local links, language parity, private paths, key assignments, ignore rules")
     return 0
 

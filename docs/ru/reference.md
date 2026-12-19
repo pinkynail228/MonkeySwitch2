@@ -14,6 +14,7 @@
 | N Launcher | 0.0.45 |
 | nx2-flow | 0.8.2 |
 | NS2xUSBDirect | 0.6.1-RC1 |
+| NX2 Local Updater AIO | 1.0.1, снимок `0faac516` |
 
 Не подменяйте версии более новыми без отдельной проверки. Civ-Autoloader 1.7.0 beta не входил в проверенный стек.
 
@@ -46,6 +47,7 @@ shasum -a 256 "/path/to/package.zip"
 | `switch/nx2-flow/nx2-game.nro` | `11dfff47a88b294de61affcf25614b49674c717f4c1bf728cea0317761ae40b5` |
 | `nx2-flow/standin.nso` | `006660786f9a2a27a4bc0038049f48844237069772047710cbb9e3d14c11139f` |
 | `switch/NS2xUSBDirect/NS2xUSBDirect.nro` | `dc33878922d37da8b74edd77e7710060f05a8dab299209e8d0c9f05a62330f2d` |
+| Switch 1: `switch/nx2-local-updater/nx2-local-updater.nro` | `660aa35ec66b7a3588d6526888584f251cbf6ff2c29055d1ca9c7153760127b1` |
 
 ## 4. Официальные источники
 
@@ -57,7 +59,8 @@ shasum -a 256 "/path/to/package.zip"
 - [N Launcher architecture and compatibility](https://github.com/davidkalil10/n-launcher/tree/v0.0.45/docs)
 - [nx2-flow 0.8.2](https://github.com/Olmectron/nx2-flow/releases/tag/v0.8.2)
 - [Ounce Firmware 23.0.1](https://github.com/THZoria/Ounce_Firmware/releases/tag/23.0.1)
-- [nx2-local-updater-macos](https://github.com/zeff9801/nx2-local-updater-macos)
+- [NX2 Local Updater AIO 1.0.1 — закреплённый снимок](https://github.com/zeff9801/nx2-local-updater-macos/tree/0faac516ff588c30080610264f01e08a0e998e22)
+- [NX2 Local Updater AIO — авторская тема](https://gbatemp.net/threads/updating-a-switch-2-to-23-0-1-from-a-modded-switch-1.686892/)
 - [SwitchBrew NPDM](https://switchbrew.org/wiki/NPDM)
 - [SwitchBrew NCA](https://switchbrew.org/wiki/NCA)
 
@@ -76,6 +79,7 @@ shasum -a 256 "/path/to/package.zip"
 ### Не проверено как общая процедура
 
 - установка exFAT на систему, где поддержка изначально отсутствует;
+- локальное выполнение обновления 22.x → 23.0.1 через Switch 1: подтверждение 22.5.0 относится к upstream;
 - запуск всех перечисленных игр и всех host-комбинаций;
 - любые более новые версии компонентов;
 - все Switch 1 updates, DLC и donors;

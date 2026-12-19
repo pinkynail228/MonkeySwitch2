@@ -11,7 +11,7 @@ This repository contains public documentation only. It must remain useful withou
 1. Never commit `prod.keys`, `*.keys`, `keys.bin`, console secrets, personal paths, account names, or local logs containing them.
 2. Do not add piracy links, key sources, or instructions for obtaining illegal content.
 3. Do not turn an observed result into a guarantee. Use **Verified**, **Documented**, and **Experimental** accurately.
-4. The pinned reference stack is Civ-Autoloader 1.6.1 beta, kaiHEN 20261208.1, N Launcher 0.0.45, nx2-flow 0.8.2, and NS2xUSBDirect 0.6.1-RC1. Do not silently replace these versions.
+4. The pinned reference stack is Civ-Autoloader 1.6.1 beta, kaiHEN 20261208.1, N Launcher 0.0.45, nx2-flow 0.8.2, NS2xUSBDirect 0.6.1-RC1, and NX2 Local Updater AIO 1.0.1 snapshot `0faac516`. Do not silently replace these versions.
 5. exFAT support was already present on the reference console. The exFAT installer was prepared but **not run**. Never describe it as a tested installation procedure.
 6. Do not tell the user to reflash ESP32, erase storage, format a card, or reboot repeatedly as a generic troubleshooting step.
 7. Historical numerical disk identifiers must never become copy-paste commands for a new operation; always use placeholders in examples.

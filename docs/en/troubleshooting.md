@@ -48,6 +48,19 @@ Do not close the game or reboot while the exploit is running. Read the final sta
 
 This is a brief checklist, not a complete description of the risks. Read the official [BRICK_RISKS.md](https://github.com/SeanHeuc/Civ-Autoloader/blob/main/BRICK_RISKS.md).
 
+## nx2-flow LayeredFS crash or black screen
+
+This is an nx2-flow-specific procedure, not an N Launcher procedure:
+
+1. Close the error or stuck title with HOME → X.
+2. Launch the donor normally once with **A**, without R. Wait until it displays something, but do not play or save.
+3. Close the donor with HOME → X.
+4. Launch the donor while holding **R**, open hbmenu, then start nx2-flow.
+5. Wait for files, mods, and saves to be restored. Check `/nx2-flow/layered-restore.txt` and `/nx2-flow/<title-id>/layered-log.txt`.
+6. If not everything was restored, do not launch another LayeredFS game; reopen nx2-flow and resolve the reported cause.
+
+After a normal exit without a crash, no preliminary donor launch is needed: simply reopen nx2-flow for restoration. N Launcher has a different rule: reopen N Launcher first and **do not launch the donor directly**.
+
 ## Holding R opens the normal game
 
 1. Close the game.
