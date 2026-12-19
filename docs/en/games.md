@@ -81,7 +81,7 @@ N Launcher 0.0.45 supports Switch 1 **NSP/XCI/NSZ and `01...` NUP through Layere
 - NSP/XCI/NSZ requires `/switch/prod.keys`.
 - Keys are not required for the `01...` NUP path.
 - A compatible, actually available Switch 1 donor is required.
-- Civ 7 and other entrypoint titles are protected from automatic selection; Pokémon Z-A is protected as well.
+- Civ 7 and other entrypoint titles are excluded from automatic selection; manual use requires enabling `Manual exploit donor (SW1)`. Pokémon Z-A and Pokémon HOME are always blocked as donors, regardless of settings.
 - Native MKW, Bananza, and Hogwarts do not automatically replace a Switch 1 donor.
 
 Do not assume every old game will run on FW 23.0.1. Bitness, address space, services, NPDM kernel/SDK version, and NCA key generation all matter.
