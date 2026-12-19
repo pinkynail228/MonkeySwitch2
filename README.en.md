@@ -63,6 +63,14 @@ The ESP32 is not physically connected to the Switch 2: it provides the local `N-
 - Keep `.DS_Store`, `._*`, `.Spotlight-V100`, `.Trashes`, `.fseventsd`, and `__MACOSX` off the microSD.
 - Do not download a large game back to the computer merely to hash it: verify its exact remote path and size after USB transfer.
 
+## License and legal notices
+
+MonkeySwitch2's original documentation and helper scripts are distributed under the [MIT License](LICENSE). Third-party programs referenced by the guide retain their own licenses.
+
+The project is not affiliated with Nintendo. Trademarks belong to their respective owners; the repository contains no keys, firmware, games, piracy links, or branded graphical assets. See [NOTICE.md](NOTICE.md) for details.
+
+The license and disclaimer do not eliminate rightsholder requests or user responsibility. Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## For agents and contributors
 
 See [AGENTS.md](AGENTS.md) for documentation rules. Russian and English versions must be updated together; verified observations must not be turned into compatibility guarantees.

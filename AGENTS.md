@@ -18,6 +18,8 @@ This repository contains public documentation only. It must remain useful withou
 8. ESP32 does not plug into the Switch 2. The Mac does not need to connect to `N-Hole`.
 9. For large MTP uploads, verify the exact path and byte size. Do not require a multi-gigabyte reverse transfer solely for SHA-256.
 10. Keep macOS metadata out of SD-card instructions and repository commits.
+11. Preserve `LICENSE` and `NOTICE.md`. The MIT license covers only original MonkeySwitch2 material, never third-party projects or Nintendo property.
+12. Do not add logos, cover art, proprietary text, firmware, or third-party code merely to make the repository look complete. “Educational purposes” is not legal immunity.
 
 ## Editing checklist
 
