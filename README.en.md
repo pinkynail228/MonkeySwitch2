@@ -41,21 +41,26 @@ Important: exFAT support was **already present** on the reference console. The e
 ```text
 Your own keys + FAT32 microSD
         ↓
-Civ-Autoloader on ESP32-S3
+Civ-Autoloader on ESP32-S3 → open N-Hole Wi-Fi network
         ↓
-Civ 7: Wireless Lobby → BOOT → XSTRIG.Civ7Save
+Optionally connect Switch 2 to N-Hole → Civ 7: Wireless Lobby
         ↓
-kaiHEN → hbmenu by holding R
+Tap BOOT once → install XSTRIG.Civ7Save
+        ↓
+Civ 7 → Load Game → kaiHEN → hbmenu by holding R
         ↓
 NS2xUSBDirect → /nx2-flow/games/
         ↓
 N Launcher → Direct Loader → Automatic memory
 ```
 
-The ESP32 is not physically connected to the Switch 2: it provides the local `N-Hole` channel. The Mac does not need to join `N-Hole`. Internet access is unnecessary, but airplane mode must be off for Civ 7 local wireless play.
+`N-Hole` is the ESP32's open Wi-Fi access point in idle mode, not a Civ 7 game room. The Switch 2 can join it for the offline connectivity check; the Mac does not need to join. BOOT is tapped briefly and only for save installation. Subsequent `Load Game` launches are offline and do not wait for a network or another BOOT installation. See [N-Hole and installation](docs/en/installation.md#4-what-n-hole-is-and-how-to-use-it).
+
+The ESP32 is not physically connected to the Switch 2. Internet access is unnecessary, but airplane mode must be off.
 
 ## Safety rules
 
+- Before running the Civ exploit, read the official [brick-risk documentation](https://github.com/SeanHeuc/Civ-Autoloader/blob/main/BRICK_RISKS.md). Do not close the game or reboot while the exploit is running; the required actions for `SAFE`, `UNSAFE`, and `UNKNOWN` states differ.
 - Never publish `prod.keys`, key values, `keys.bin`, personal paths, or secret dumps.
 - Do not add links to pirated packages, keys, or illegal content sources.
 - Do not flash the ESP32, format the microSD, or update working components without a reason.
@@ -74,3 +79,5 @@ The license and disclaimer do not eliminate rightsholder requests or user respon
 ## For agents and contributors
 
 See [AGENTS.md](AGENTS.md) for documentation rules. Russian and English versions must be updated together; verified observations must not be turned into compatibility guarantees.
+
+For test results, use **Issues → New issue → Compatibility report / Отчёт о совместимости**. The form records menu launch, gameplay, saving, reloading, and donor restoration separately.

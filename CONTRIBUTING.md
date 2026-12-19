@@ -36,6 +36,10 @@
    git diff --check
    ```
 
+### Отчёты о совместимости
+
+Используйте **Issues → New issue → Compatibility report / Отчёт о совместимости**. Двуязычная форма находится в [`.github/ISSUE_TEMPLATE/compatibility.yml`](.github/ISSUE_TEMPLATE/compatibility.yml). Она требует указать версии, host, loader, память и отдельно отметить menu, gameplay, save и reload. Не прикладывайте ключи, приватные журналы или защищённые файлы.
+
 Отправляя изменение, вы соглашаетесь с его распространением по [MIT License](LICENSE). Вы должны обладать правом публиковать предлагаемый материал. Лицензия MonkeySwitch2 не распространяется на сторонние проекты, упомянутые в документации.
 
 Дополнительные правила для агентов: [AGENTS.md](AGENTS.md). Правовые уведомления: [NOTICE.md](NOTICE.md).
@@ -75,6 +79,10 @@ Thank you for improving MonkeySwitch2. The goal is accurate, reproducible, and l
    python3 tools/validate_docs.py
    git diff --check
    ```
+
+### Compatibility reports
+
+Use **Issues → New issue → Compatibility report / Отчёт о совместимости**. The bilingual form is defined in [`.github/ISSUE_TEMPLATE/compatibility.yml`](.github/ISSUE_TEMPLATE/compatibility.yml). It requires versions, host, loader, memory, and separate menu/gameplay/save/reload results. Never attach keys, private logs, or protected files.
 
 By submitting a change, you agree to distribute it under the [MIT License](LICENSE). You must have the right to publish the submitted material. The MonkeySwitch2 license does not apply to third-party projects referenced by the documentation.
 

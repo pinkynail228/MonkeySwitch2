@@ -50,6 +50,8 @@ shasum -a 256 "/path/to/package.zip"
 ## 4. Официальные источники
 
 - [Civ-Autoloader](https://github.com/SeanHeuc/Civ-Autoloader)
+- [Civ-Autoloader: официальные риски и состояния безопасности](https://github.com/SeanHeuc/Civ-Autoloader/blob/main/BRICK_RISKS.md)
+- [Civ-Autoloader 1.6.1: flashing and first run](https://github.com/SeanHeuc/Civ-Autoloader/blob/v1.6.1-beta/docs/flashing.md)
 - [kaiHEN 20261208.1](https://github.com/SeanHeuc/kaihen/releases/tag/20261208.1)
 - [N Launcher 0.0.45](https://github.com/davidkalil10/n-launcher/releases/tag/v0.0.45)
 - [N Launcher architecture and compatibility](https://github.com/davidkalil10/n-launcher/tree/v0.0.45/docs)

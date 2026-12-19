@@ -50,6 +50,8 @@ A hash confirms the integrity of a specific file; it does not guarantee safety o
 ## 4. Official sources
 
 - [Civ-Autoloader](https://github.com/SeanHeuc/Civ-Autoloader)
+- [Civ-Autoloader: official brick risks and safety states](https://github.com/SeanHeuc/Civ-Autoloader/blob/main/BRICK_RISKS.md)
+- [Civ-Autoloader 1.6.1: flashing and first run](https://github.com/SeanHeuc/Civ-Autoloader/blob/v1.6.1-beta/docs/flashing.md)
 - [kaiHEN 20261208.1](https://github.com/SeanHeuc/kaihen/releases/tag/20261208.1)
 - [N Launcher 0.0.45](https://github.com/davidkalil10/n-launcher/releases/tag/v0.0.45)
 - [N Launcher architecture and compatibility](https://github.com/davidkalil10/n-launcher/tree/v0.0.45/docs)

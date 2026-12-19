@@ -10,26 +10,43 @@ Record the state and error first. Do not start by reflashing the ESP32, formatti
 
 **Check:** airplane mode must be off. Internet access is unnecessary, but local wireless functionality must be available.
 
-**Do not:** connect the Mac to N-Hole or plug the ESP32 into the console.
+**Do not:** plug the ESP32 into the console. The Mac does not need to join N-Hole; when using this mode, the console itself joins the open Wi-Fi network.
 
 ## N-Hole does not appear
 
+Look for `N-Hole` in the open Wi-Fi network list, not among Civ 7 rooms.
+
 1. Check board power and the USB cable.
-2. If flashing has just finished in no-reset mode, press RESET once.
-3. If standard flashing completed successfully, allow the board to boot.
-4. Do not perform a full reflash merely because the network is temporarily absent.
+2. According to the official troubleshooting guide, missing N-Hole usually means the board remained in download mode: press RESET once.
+3. If flashing has just finished in no-reset mode, also press RESET once.
+4. On the Switch 2, open `System Settings → Internet` and select `N-Hole`; no password is required.
+5. Do not perform a full reflash merely because the network is temporarily absent.
 
-## Ten-attempt error
+If the network disappears **after** a short BOOT press during installation, this is expected: the board leaves N-Hole and joins the lobby. Do not press BOOT again in the middle of installation.
 
-Message:
+## BOOT was pressed, but installation does not start
+
+1. Confirm that Civ 7 is specifically at `MULTIPLAYER → WIRELESS → CREATE GAME → HOST LOBBY`.
+2. If you used N-Hole for the offline connectivity check, confirm that the console was connected to it **before** BOOT. That connection does not replace an open lobby.
+3. Leave the lobby open and tap BOOT once briefly; do not hold the button.
+4. Wait for `Install finished`. N-Hole disappearing after BOOT is expected.
+5. Do not press BOOT repeatedly or reflash before recording the actual installation state.
+
+## Ten-attempt error and safety states
+
+Possible message:
 
 ```text
 Stopped after 10 attempts; user storage access was not verified
 ```
 
-If the screen also says `STATE IS SAFE TO RESTART`, close and relaunch the game without forcing a full reboot. Preserve the same conditions: N-Hole available, airplane mode off, unchanged performance settings.
+Do not close the game or reboot while the exploit is running. Read the final state:
 
-If the state message differs, stop and save the exact text/photo.
+- `STATE IS SAFE TO RESTART`: no dirty cache entry remains, but before another attempt the official guidance recommends a hard reboot as the lowest-risk exit and the way to obtain a fresh heap — hold Power for approximately 15 seconds. Do not press BOOT again.
+- `STATE IS UNSAFE`: do not close the game or perform a normal shutdown; hard-reboot immediately by holding Power for approximately 15 seconds.
+- `STATE IS UNKNOWN`, a crash, or an unknown state: assume the worst, hard-reboot for approximately 15 seconds, and do not retry before rebooting.
+
+This is a brief checklist, not a complete description of the risks. Read the official [BRICK_RISKS.md](https://github.com/SeanHeuc/Civ-Autoloader/blob/main/BRICK_RISKS.md).
 
 ## Holding R opens the normal game
 

@@ -1,0 +1,152 @@
+name: "Compatibility report / Отчёт о совместимости"
+description: "Report a reproducible game/host result / Сообщить воспроизводимый результат игры и host"
+title: "[Compatibility] "
+labels:
+  - "compatibility"
+  - "needs-triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **English:** Fill in exact versions and test stages. A title screen alone is not a verified working result.
+        Do not attach keys, games, firmware, personal paths, or unsanitized logs.
+
+        **Русский:** Укажите точные версии и этапы теста. Заставка сама по себе не означает полностью рабочий запуск.
+        Не прикладывайте ключи, игры, прошивки, личные пути или неотредактированные журналы.
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: "Safety check / Проверка безопасности"
+      options:
+        - label: "This report contains no keys, protected content, personal data, or piracy links. / Отчёт не содержит ключей, защищённого контента, личных данных и пиратских ссылок."
+          required: true
+        - label: "I used my own game dump and did not change multiple variables simultaneously. / Использовался собственный дамп; несколько параметров одновременно не менялись."
+          required: true
+
+  - type: input
+    id: game
+    attributes:
+      label: "Game and package version / Игра и версия пакета"
+      placeholder: "Example: Game name 1.0.1"
+    validations:
+      required: true
+
+  - type: input
+    id: identifiers
+    attributes:
+      label: "Title ID and Build ID / Title ID и Build ID"
+      description: "Optional if unknown / Можно оставить пустым, если неизвестно"
+      placeholder: "Title ID: ...; Build ID: ..."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: game-type
+    attributes:
+      label: "Game type / Тип игры"
+      options:
+        - "Native Switch 2"
+        - "Switch 2 Edition"
+        - "Switch 1"
+        - "Unknown / Неизвестно"
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: "Console firmware and filesystem / FW консоли и файловая система"
+      placeholder: "FW 23.0.1; exFAT"
+    validations:
+      required: true
+
+  - type: input
+    id: frontend
+    attributes:
+      label: "Frontend and version / Frontend и версия"
+      placeholder: "N Launcher 0.0.45 or nx2-flow 0.8.2"
+    validations:
+      required: true
+
+  - type: input
+    id: host
+    attributes:
+      label: "Host/donor and version / Host/donor и версия"
+      placeholder: "Host title + exact version"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: route
+    attributes:
+      label: "Launch route / Способ запуска"
+      options:
+        - "N Launcher Direct Loader"
+        - "N Launcher LayeredFS"
+        - "nx2-flow LayeredFS"
+        - "Other / Другое"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: memory
+    attributes:
+      label: "Memory profile / Профиль памяти"
+      options:
+        - "Automatic"
+        - "Manual / Вручную"
+        - "Unknown / Неизвестно"
+    validations:
+      required: true
+
+  - type: textarea
+    id: mods
+    attributes:
+      label: "Mods, updates, DLC, patches / Моды, обновления, DLC, патчи"
+      description: "Write None for a clean test / Для чистого теста напишите None"
+      placeholder: "None, or exact versions and Build IDs"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: stages
+    attributes:
+      label: "Verified stages / Проверенные этапы"
+      description: "Select only stages actually tested / Отметьте только реально проверенное"
+      options:
+        - label: "Menu or title screen / Меню или заставка"
+        - label: "Gameplay / Игровой процесс"
+        - label: "Save completed / Сохранение выполнено"
+        - label: "Save reloaded successfully / Сохранение успешно загружено повторно"
+        - label: "Donor restored after LayeredFS / Donor восстановлен после LayeredFS"
+
+  - type: textarea
+    id: result
+    attributes:
+      label: "Observed result / Наблюдаемый результат"
+      description: "What worked and what did not / Что работает и что не работает"
+      placeholder: "Describe the exact observed behavior without claiming universal compatibility."
+    validations:
+      required: true
+
+  - type: textarea
+    id: error
+    attributes:
+      label: "Exact error and last completed stage / Точная ошибка и последний завершённый этап"
+      description: "No full private logs / Не вставляйте полные приватные журналы"
+      placeholder: "preflight / decompression / handoff / module mapping / graphics init / gameplay"
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "Steps to reproduce / Шаги воспроизведения"
+      placeholder: |
+        1. Open hbmenu over ...
+        2. Select ...
+        3. Launch with Automatic memory ...
+    validations:
+      required: true
