@@ -1,0 +1,39 @@
+# Agent and contributor rules
+
+## Scope
+
+This repository contains public documentation only. It must remain useful without access to any private machine, local report, console keys, or game files.
+
+`README.md` and `docs/ru/` are the Russian documentation. `README.en.md` and `docs/en/` are the English documentation. Keep their structure and factual content synchronized.
+
+## Non-negotiable rules
+
+1. Never commit `prod.keys`, `*.keys`, `keys.bin`, console secrets, personal paths, account names, or local logs containing them.
+2. Do not add piracy links, key sources, or instructions for obtaining illegal content.
+3. Do not turn an observed result into a guarantee. Use **Verified**, **Documented**, and **Experimental** accurately.
+4. The pinned reference stack is Civ-Autoloader 1.6.1 beta, kaiHEN 20261208.1, N Launcher 0.0.45, nx2-flow 0.8.2, and NS2xUSBDirect 0.6.1-RC1. Do not silently replace these versions.
+5. exFAT support was already present on the reference console. The exFAT installer was prepared but **not run**. Never describe it as a tested installation procedure.
+6. Do not tell the user to reflash ESP32, erase storage, format a card, or reboot repeatedly as a generic troubleshooting step.
+7. Historical numerical disk identifiers must never become copy-paste commands for a new operation; always use placeholders in examples.
+8. ESP32 does not plug into the Switch 2. The Mac does not need to connect to `N-Hole`.
+9. For large MTP uploads, verify the exact path and byte size. Do not require a multi-gigabyte reverse transfer solely for SHA-256.
+10. Keep macOS metadata out of SD-card instructions and repository commits.
+
+## Editing checklist
+
+- Update both languages in the same change.
+- Use relative Markdown links and check that every target exists.
+- Preserve exact paths, button names, version numbers, hashes, and command argument order.
+- Mark untested game/host combinations as unverified.
+- Do not add new documentation files unless they improve navigation or cover a distinct topic.
+- Before committing, search for secrets, personal paths, and local-only dependencies.
+
+Required local checks:
+
+```bash
+python3 tools/validate_docs.py
+git diff --check
+git status --short
+```
+
+The validator uses only the Python standard library. It checks local links, Russian/English file parity, obvious key assignments, private paths, and required ignore rules.

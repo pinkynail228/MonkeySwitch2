@@ -1,0 +1,10 @@
+# Never copy macOS metadata or archive junk to/from Switch SD cards.
+.DS_Store
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+.TemporaryItems/
+.DocumentRevisions-V100/
+.apdisk
+._*
+__MACOSX/

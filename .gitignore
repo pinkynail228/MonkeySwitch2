@@ -1,0 +1,33 @@
+# macOS metadata
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+.TemporaryItems/
+.DocumentRevisions-V100/
+.apdisk
+__MACOSX/
+
+# Console secrets — never commit
+prod.keys
+**/prod.keys
+*.keys
+keys.bin
+**/keys.bin
+
+# Local game/firmware content
+*.nup
+*.nsp
+*.nsz
+*.xci
+*.xcz
+*.nca
+*.ncz
+
+# Private working data, if copied into the repository
+/downloads/
+/staging/
+/backup/
+/review/
+/local/
