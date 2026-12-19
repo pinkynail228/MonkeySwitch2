@@ -57,7 +57,6 @@ Pokopia is documented as working in N Launcher 0.0.45 with **Mario Kart World**,
 | Cyberpunk 2077 Ultimate Edition | 128 / 64 MB | Documented resource candidate; each game still requires compatibility testing |
 | Final Fantasy VII Rebirth | 256 / 80 MB | High documented ceilings, but see the Game-Key Card warning below |
 | Donkey Kong Bananza | 48 / 0 MB | Weak universal host: low Remote and zero SysRes |
-| Pokémon Legends: Z-A SW2 Edition | Different Edition/legacy stack | Not a universal native host |
 | Ocarina of Time | 96 / 48 MB in its own NPDM | A candidate for some games if the title itself is actually available as a host |
 
 “Covers the resources” does not mean “compatible.” Game- and loader-specific errors can occur even with ideal numbers.
