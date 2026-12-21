@@ -143,7 +143,7 @@ Disable the added mod and return to the known configuration. Do not delete saves
 
 ## When to stop completely
 
-- you only have a regular (UHS-I / non-Express) microSD card instead of **microSD Express**;
+- a counterfeit or failing microSD card showing I/O errors, or trying to use a flashcart (`MIG Switch`) instead of an original Civ 7 cartridge;
 - the disk identifier is uncertain before formatting;
 - donor save/restoration has not completed;
 - the error differs from the documented one;

@@ -23,7 +23,7 @@ For another console:
 
 ## 2. Formatting a card on macOS
 
-> Use a **microSD Express card only** on the Switch 2 — never use regular (UHS-I / non-Express) microSD cards due to high brick risk. This operation destroys data on the selected partition: never reuse a disk identifier from a previous session, screenshot, or somebody else's guide.
+> This operation destroys data on the selected partition. Never reuse a disk identifier from a previous session, screenshot, or somebody else's guide.
 
 1. Fully power off the Switch 2 and connect the card to the Mac.
 2. Copy the working files to a temporary backup while excluding macOS metadata. A ready-made exclude list is provided at [`tools/sd-sync-excludes.txt`](../../tools/sd-sync-excludes.txt):

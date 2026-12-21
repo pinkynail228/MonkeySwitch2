@@ -21,7 +21,7 @@ This repository contains public documentation only. It must remain useful withou
 11. Preserve `LICENSE` and `NOTICE.md`. The MIT license covers only original MonkeySwitch2 material, never third-party projects or Nintendo property.
 12. Do not add logos, cover art, proprietary text, firmware, or third-party code merely to make the repository look complete. “Educational purposes” is not legal immunity.
 13. Preserve the distinction between `STATE IS SAFE TO RESTART`, `STATE IS UNSAFE`, and `STATE IS UNKNOWN`. Follow the official `BRICK_RISKS.md`; never replace state-specific instructions with generic “just close the game” or “always reboot” advice.
-14. For the Switch 2, require **microSD Express** only. Never suggest or permit regular (UHS-I / non-Express) microSD cards, as they carry a high brick risk.
+14. Recommend **microSD Express** as the verified reference medium for the Switch 2. Quality brand-name regular (`UHS-I`) microSD cards also work in kaiHEN and loaders (with HOS incompatibility popups and `UHS-I` bus speed limits), so do not attribute `fsp-srv` NAND bricks to `UHS-I` cards; warn instead against counterfeit/no-name SD cards and flashcarts (`MIG Switch`) for the Civ 7 entry point.
 
 ## Editing checklist
 

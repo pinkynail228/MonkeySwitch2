@@ -26,7 +26,7 @@ Reference sections and quick answers:
 
 ```text
 Stage 1 — initial save installation (one time):
-  Your own keys + FAT32 microSD Express (Express only!)
+  Your own keys + FAT32 microSD (microSD Express recommended)
           ↓
   Civ-Autoloader on ESP32-S3 (USB port) → open N-Hole Wi-Fi network
           ↓
@@ -53,7 +53,7 @@ Stage 2 — launch after each full power-off (offline, no ESP32 or BOOT):
 | Switch 2 | FW 23.0.1 |
 | Entry point | Civ 7 for Switch 1, physical 1.0.0 |
 | Board | ESP32-S3-DevKitC-1 N16R8 |
-| Memory card | microSD Express only |
+| Memory card | microSD Express (recommended) |
 | Civ-Autoloader | 1.6.1 beta |
 | kaiHEN | SeanHeuc 20261208.1 |
 | N Launcher | 0.0.45 |
@@ -67,7 +67,7 @@ Important: exFAT support was **already present** on the reference console. The i
 ## Safety rules
 
 - Before running the Civ exploit, read the official [brick-risk documentation](https://github.com/SeanHeuc/Civ-Autoloader/blob/main/BRICK_RISKS.md). Do not close the game or reboot while the exploit is running; the required actions for `SAFE`, `UNSAFE`, and `UNKNOWN` states differ.
-- Use **microSD Express cards only** on the Switch 2. Never insert or use regular (UHS-I / non-Express) microSD cards: they are a frequent cause of console bricks.
+- **microSD Express** is recommended: it avoids the recurring HOS incompatible-card popup when closing games and delivers Switch 2 target read speeds in demanding native titles. Quality brand-name `UHS-I` microSD cards also work in `kaiHEN` (SD bus type does not change the `fsp-srv` brick risk), but never use counterfeit/no-name cards or flashcarts (`MIG Switch`) in place of an original Civ 7 cartridge.
 - Never publish `prod.keys`, key values, `keys.bin`, personal paths, or secret dumps.
 - Do not add links to pirated packages, keys, or illegal content sources.
 - Do not flash the ESP32, format the microSD, or update working components without a reason.
@@ -89,7 +89,7 @@ No. Do not connect the console to Nintendo services or restore internet access f
 
 Run Stage 2 once after each full power cycle:
 
-1. Insert the microSD Express card and power on the console.
+1. Insert the microSD and power on the console.
 2. Launch Civ 7 under the profile where the autoloader save was installed.
 3. Choose **Load Game → `XSTRIG.Civ7Save`**.
 4. Wait for `kaiHEN booted` / `Autoloader finished` and a green 100%.
