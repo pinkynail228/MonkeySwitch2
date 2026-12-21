@@ -23,7 +23,7 @@ For another console:
 
 ## 2. Formatting a card on macOS
 
-> This operation destroys data on the selected partition. Never reuse a disk identifier from a previous session, screenshot, or somebody else's guide.
+> Use a **microSD Express card only** on the Switch 2 — never use regular (UHS-I / non-Express) microSD cards due to high brick risk. This operation destroys data on the selected partition: never reuse a disk identifier from a previous session, screenshot, or somebody else's guide.
 
 1. Fully power off the Switch 2 and connect the card to the Mac.
 2. Copy the working files to a temporary backup while excluding macOS metadata. A ready-made exclude list is provided at [`tools/sd-sync-excludes.txt`](../../tools/sd-sync-excludes.txt):
@@ -130,4 +130,4 @@ When planning free card space, account for N Launcher unpacking compressed RomFS
 
 A file visible in the menu does not prove that it launches correctly. Launch, save, and reload must be tested separately.
 
-Next: [launching games](games.md).
+Next: [choosing host/donor games and compatibility](compatibility.md) · [launching games](games.md).

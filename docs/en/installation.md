@@ -10,16 +10,18 @@ This section describes a clean installation. If kaiHEN already launches through 
 - A physical Civ 7 for Switch 1, version 1.0.0.
 - ESP32-S3-DevKitC-1 N16R8: 16 MB flash and 8 MB PSRAM. Use the board's **`USB`** port (USB-Serial/JTAG) for flashing, not the second `UART` / `COM` port.
 - A USB-C data cable.
-- Memory card: **microSD Express** is recommended (especially for large NUP files and decompression cache), though a regular UHS-I microSD card also works with `kaiHEN`, `hbmenu`, and the loaders even when HOS displays a system notice about Switch 2 software limits. If exFAT is unconfirmed, start with FAT32.
+- A **microSD Express** memory card **only**. **Never use regular (UHS-I / non-Express) microSD cards:** on the Switch 2 they are a frequent cause of console bricks. If exFAT support is unconfirmed, start with FAT32 on your microSD Express card.
 - A Mac with Python 3.10+ and `esptool` 4.8+ (`brew install esptool` or inside `python3 -m venv`; Homebrew/system Python 3.12+ blocks global `pip install` under PEP 668, and `flash_prebuilt.py` uses the newer `erase-flash` / `write-flash` subcommands).
 - Your own `prod.keys`, dumped from your **Switch 1** (HOS 14.0.0+, since `flash_prebuilt.py` requires `master_key_12` in addition to `aes_kek_generation_source`, `aes_key_generation_source`, and `master_key_00`). Never download or publish somebody else's keys.
 
 See the [reference](reference.md) for pinned versions and links.
 
-## 2. Prepare the microSD
+## 2. Prepare the microSD Express card
+
+> **Important:** use **microSD Express only** on the Switch 2. Never use regular microSD cards.
 
 1. Back up the card's data.
-2. Open `kaiHEN-20261208.1.zip` and copy the **contents of its `sdcard/` folder** to the microSD root. Do not create an additional nested `sdcard/` folder on the card.
+2. Open `kaiHEN-20261208.1.zip` and copy the **contents of its `sdcard/` folder** to the microSD Express root. Do not create an additional nested `sdcard/` folder on the card.
 3. Verify the minimum layout:
 
    ```text
@@ -105,7 +107,7 @@ If writing has already completed with `Hash of data verified` but the board did 
 
 > **Stage 1 (one time): installation replaces every Civilization VII single-player save for the selected console user profile with one `XSTRIG.Civ7Save`.** Because a stock offline Switch 2 has no homebrew save-backup tool before kaiHEN is active, and Civ 7 saves are isolated per HOS user profile, the practical way to preserve your main account's Civ 7 progress is to create a separate local user profile on the console for Civ 7 / kaiHEN (the physical cartridge launches offline under any profile).
 
-1. Insert the prepared microSD into the Switch 2.
+1. Insert the prepared microSD Express card into the Switch 2.
 2. Power the ESP32 through a Mac, charger, or power bank.
 3. Disable airplane mode on the console.
 4. If you use N-Hole for a stable offline Civ 7 connectivity check, wait for the open Wi-Fi network and connect the Switch 2 to it:

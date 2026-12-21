@@ -12,21 +12,21 @@
 
 1. [Подготовка, прошивка ESP32 и установка kaiHEN](docs/ru/installation.md)
 2. [exFAT и перенос файлов по USB](docs/ru/storage-and-usb.md)
-3. [Запуск игр через N Launcher и nx2-flow](docs/ru/games.md)
-4. [Сохранения, моды и переводы](docs/ru/saves-and-mods.md)
-5. [Диагностика и восстановление](docs/ru/troubleshooting.md)
+3. [Выбор игр-доноров (host/donor), системные ресурсы и совместимость](docs/ru/compatibility.md)
+4. [Запуск игр через N Launcher и nx2-flow](docs/ru/games.md)
+5. [Сохранения, моды и переводы](docs/ru/saves-and-mods.md)
+6. [Диагностика и восстановление](docs/ru/troubleshooting.md)
 
 Справочные разделы и быстрые ответы:
 
-- [Совместимость и host/donor](docs/ru/compatibility.md)
 - [Закреплённые версии, SHA-256 и источники](docs/ru/reference.md)
-- [Частые вопросы (интернет, сон vs выключение, N-Hole, BOOT, лоадеры)](#частые-вопросы)
+- [Частые вопросы (интернет, сон vs выключение, доноры, N-Hole, BOOT)](#частые-вопросы)
 
 ## Краткий маршрут
 
 ```text
 Stage 1 — первичная установка сохранения (один раз):
-  Собственные ключи + FAT32 microSD (microSD Express или обычная UHS-I)
+  Собственные ключи + FAT32 microSD Express (только Express!)
           ↓
   Civ-Autoloader на ESP32-S3 (порт USB) → открытая Wi-Fi сеть N-Hole
           ↓
@@ -53,6 +53,7 @@ Stage 2 — запуск после каждого полного выключе
 | Switch 2 | FW 23.0.1 |
 | Entry point | Civ 7 для Switch 1, physical 1.0.0 |
 | Плата | ESP32-S3-DevKitC-1 N16R8 |
+| Карта памяти | Только microSD Express |
 | Civ-Autoloader | 1.6.1 beta |
 | kaiHEN | SeanHeuc 20261208.1 |
 | N Launcher | 0.0.45 |
@@ -66,6 +67,7 @@ Stage 2 — запуск после каждого полного выключе
 ## Правила безопасности
 
 - До запуска Civ-эксплойта прочитайте официальное [описание рисков повреждения консоли](https://github.com/SeanHeuc/Civ-Autoloader/blob/main/BRICK_RISKS.md). Не закрывайте игру и не перезагружайте консоль во время работы exploit; действия при `SAFE`, `UNSAFE` и `UNKNOWN` различаются.
+- Используйте на Switch 2 **только карты microSD Express**. Не вставляйте и не используйте обычные (UHS-I / не-Express) карты microSD: они часто становятся причиной брика консоли.
 - Не публикуйте `prod.keys`, значения ключей, `keys.bin`, личные пути или дампы секретов.
 - Не добавляйте ссылки на пиратские сборки, ключи или источники нелегального контента.
 - Не прошивайте ESP32, не форматируйте microSD и не обновляйте рабочие компоненты без необходимости.
@@ -87,7 +89,7 @@ Stage 2 — запуск после каждого полного выключе
 
 Stage 2 выполняется заново один раз после полного power cycle:
 
-1. Вставьте microSD и включите консоль.
+1. Вставьте microSD Express и включите консоль.
 2. Запустите Civ 7 под профилем, куда установлен autoloader save.
 3. Выберите **Load Game → `XSTRIG.Civ7Save`**.
 4. Дождитесь `kaiHEN booted` / `Autoloader finished` и зелёных 100 %.
@@ -137,6 +139,13 @@ BOOT, ESP32 и перепрошивка для этого не нужны. Ес�
 <summary><strong>Какой loader выбрать для Switch 2 и Switch 1?</strong></summary>
 
 Для нативных Switch 2 NUP начните с **N Launcher → Direct Loader → Automatic memory**. Для Switch 1 NSP/XCI/NSZ и `01...` NUP используется **LayeredFS + совместимый Switch 1 donor**. После Switch 1 LayeredFS обязательно повторно откройте N Launcher до запуска donor. Для crash в nx2-flow существует [отдельная процедура](docs/ru/troubleshooting.md#nx2-flow-layeredfs-crash-или-чёрный-экран).
+
+</details>
+
+<details>
+<summary><strong>Какой картридж купить в качестве донора для игр Switch 2 и Switch 1?</strong></summary>
+
+Под нативные игры Switch 2 (`0400...`) и игры первой Switch (`0100...`) нужны **разные** картриджи. Для офлайн-Switch 2 берите только полноценный картридж с данными на носителе (**не `Game-Key Card`**): лучший универсальный хост Switch 2 — **Mario Kart World** (`192 / 64 МБ`), альтернатива — **Cyberpunk 2077: Ultimate Edition** (`128 / 64 МБ`); не покупайте в офлайн пустые `Game-Key Card` (*FF7 Rebirth*, *Hogwarts Legacy SW2*, *Split Fiction*) и слабый по ресурсам *DK Bananza* (`48 / 0 МБ`). Для игр первой Switch нужен чистый 64-битный картридж Switch 1 без `Switch 2 Edition` (например, **Pokémon Legends: Arceus** с `16 МБ SysRes` или **Zelda: Breath of the Wild** без S2E-апгрейда); **`Pokémon Legends: Z-A`** и **`Pokémon HOME`** жёстко заблокированы в коде N Launcher, а входной картридж *Civ 7* лучше не использовать как донора. Таблицы: [выбор доноров и совместимость](docs/ru/compatibility.md).
 
 </details>
 

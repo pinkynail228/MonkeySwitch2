@@ -65,7 +65,7 @@ The host provides the process context: bitness, address space, GPU Remote Memory
 
 NPDM values are declared ceilings, not strict minimum requirements. A lower host ceiling increases risk but does not prove that a launch is impossible. A zero System Resource value on the host is especially important for games requiring `MapPhysicalMemory`.
 
-See [compatibility](compatibility.md) for details and tables.
+See [choosing host/donor games and compatibility](compatibility.md) for the Switch 2 vs Switch 1 cartridge split, donor buying tables, and compatibility matrix.
 
 ## 5. nx2-flow
 
@@ -82,9 +82,9 @@ N Launcher 0.0.45 supports Switch 1 **NSP/XCI/NSZ and `01...` NUP through Layere
 
 - NSP/XCI/NSZ requires `/switch/prod.keys`.
 - Keys are not required for the `01...` NUP path.
-- A compatible, actually available Switch 1 donor is required.
-- Civ 7 and other entrypoint titles are excluded from automatic selection; manual use requires enabling `Manual exploit donor (SW1)`. Pokémon HOME is always blocked as a donor, regardless of settings.
-- Native MKW, Bananza, and Hogwarts do not automatically replace a Switch 1 donor.
+- A compatible, actually available pure Switch 1 donor is required (upstream best validates `Pokémon Legends: Arceus` with `16 MB SysRes` and pure `Zelda: Breath of the Wild` without an installed S2E upgrade).
+- Civ 7 and other entrypoint titles are excluded from automatic selection; manual use requires enabling `Manual exploit donor (SW1)` (not recommended on your entrypoint cartridge). `Pokémon Legends: Z-A` (hybrid `0100.../0400...` Switch 2 Edition stack) and `Pokémon HOME` are hard-blocked as donors regardless of settings.
+- Native Switch 2 cartridges (*Mario Kart World*, *Cyberpunk 2077*, *Bananza*) and *Hogwarts Legacy SW2 Edition* do not replace a Switch 1 donor.
 
 Do not assume every old game will run on FW 23.0.1. Bitness, address space, services, NPDM kernel/SDK version, and NCA key generation all matter.
 

@@ -12,21 +12,21 @@ If the target Switch 2 is stock and still runs 22.x, first read [offline updatin
 
 1. [Preparation, ESP32 flashing, and kaiHEN installation](docs/en/installation.md)
 2. [exFAT and USB file transfers](docs/en/storage-and-usb.md)
-3. [Launching games with N Launcher and nx2-flow](docs/en/games.md)
-4. [Saves, mods, and translations](docs/en/saves-and-mods.md)
-5. [Troubleshooting and recovery](docs/en/troubleshooting.md)
+3. [Choosing host/donor games, system resources, and compatibility](docs/en/compatibility.md)
+4. [Launching games with N Launcher and nx2-flow](docs/en/games.md)
+5. [Saves, mods, and translations](docs/en/saves-and-mods.md)
+6. [Troubleshooting and recovery](docs/en/troubleshooting.md)
 
 Reference sections and quick answers:
 
-- [Compatibility and host/donor behavior](docs/en/compatibility.md)
 - [Pinned versions, SHA-256 hashes, and sources](docs/en/reference.md)
-- [Frequently asked questions (internet, sleep vs power-off, N-Hole, BOOT, loaders)](#frequently-asked-questions)
+- [Frequently asked questions (internet, sleep vs power-off, donors, N-Hole, BOOT)](#frequently-asked-questions)
 
 ## Quick route
 
 ```text
 Stage 1 — initial save installation (one time):
-  Your own keys + FAT32 microSD (microSD Express or regular UHS-I)
+  Your own keys + FAT32 microSD Express (Express only!)
           ↓
   Civ-Autoloader on ESP32-S3 (USB port) → open N-Hole Wi-Fi network
           ↓
@@ -53,6 +53,7 @@ Stage 2 — launch after each full power-off (offline, no ESP32 or BOOT):
 | Switch 2 | FW 23.0.1 |
 | Entry point | Civ 7 for Switch 1, physical 1.0.0 |
 | Board | ESP32-S3-DevKitC-1 N16R8 |
+| Memory card | microSD Express only |
 | Civ-Autoloader | 1.6.1 beta |
 | kaiHEN | SeanHeuc 20261208.1 |
 | N Launcher | 0.0.45 |
@@ -66,6 +67,7 @@ Important: exFAT support was **already present** on the reference console. The i
 ## Safety rules
 
 - Before running the Civ exploit, read the official [brick-risk documentation](https://github.com/SeanHeuc/Civ-Autoloader/blob/main/BRICK_RISKS.md). Do not close the game or reboot while the exploit is running; the required actions for `SAFE`, `UNSAFE`, and `UNKNOWN` states differ.
+- Use **microSD Express cards only** on the Switch 2. Never insert or use regular (UHS-I / non-Express) microSD cards: they are a frequent cause of console bricks.
 - Never publish `prod.keys`, key values, `keys.bin`, personal paths, or secret dumps.
 - Do not add links to pirated packages, keys, or illegal content sources.
 - Do not flash the ESP32, format the microSD, or update working components without a reason.
@@ -87,7 +89,7 @@ No. Do not connect the console to Nintendo services or restore internet access f
 
 Run Stage 2 once after each full power cycle:
 
-1. Insert the microSD and power on the console.
+1. Insert the microSD Express card and power on the console.
 2. Launch Civ 7 under the profile where the autoloader save was installed.
 3. Choose **Load Game → `XSTRIG.Civ7Save`**.
 4. Wait for `kaiHEN booted` / `Autoloader finished` and a green 100%.
@@ -137,6 +139,13 @@ Use NS2xUSBDirect over USB and the `/nx2-flow/games/` folder. On first launch in
 <summary><strong>Which loader should I use for Switch 2 and Switch 1?</strong></summary>
 
 For native Switch 2 NUP files, start with **N Launcher → Direct Loader → Automatic memory**. Switch 1 NSP/XCI/NSZ and `01...` NUP files use **LayeredFS + a compatible Switch 1 donor**. After a Switch 1 LayeredFS game, reopen N Launcher before launching the donor. nx2-flow crashes have a [separate procedure](docs/en/troubleshooting.md#nx2-flow-layeredfs-crash-or-black-screen).
+
+</details>
+
+<details>
+<summary><strong>Which cartridge should I buy as a host/donor for Switch 2 and Switch 1 games?</strong></summary>
+
+Native Switch 2 games (`0400...`) and Switch 1 games (`0100...`) require **separate** cartridges. For an offline Switch 2, buy only a full-data physical cartridge (**never a `Game-Key Card`**): **Mario Kart World** (`192 / 64 MB`) is the top universal Switch 2 host and **Cyberpunk 2077: Ultimate Edition** (`128 / 64 MB`) is the runner-up; do not buy sealed `Game-Key Card` releases (*FF7 Rebirth*, *Hogwarts Legacy SW2*, *Split Fiction*) for an offline console, and skip resource-weak *DK Bananza* (`48 / 0 MB`). For Switch 1 games, pick a pure 64-bit Switch 1 cartridge without a `Switch 2 Edition` (such as **Pokémon Legends: Arceus** with `16 MB SysRes` or **Zelda: Breath of the Wild** without an S2E upgrade); **`Pokémon Legends: Z-A`** and **`Pokémon HOME`** are hard-blocked in N Launcher code, and your *Civ 7* entrypoint cartridge should be kept clean. See [choosing donors and compatibility](docs/en/compatibility.md).
 
 </details>
 

@@ -143,6 +143,7 @@ Disable the added mod and return to the known configuration. Do not delete saves
 
 ## When to stop completely
 
+- you only have a regular (UHS-I / non-Express) microSD card instead of **microSD Express**;
 - the disk identifier is uncertain before formatting;
 - donor save/restoration has not completed;
 - the error differs from the documented one;
