@@ -15,20 +15,21 @@ Use only your own files and dumps. This repository contains no games, keys, or s
 /nx2-flow/games/
 ```
 
-`/nx2-flow/games/` serves as a shared library. N Launcher can read NUP files from this folder, so switching frontends does not require moving files.
+`/nx2-flow/games/` serves as a shared library. N Launcher can read NUP files from this folder, so switching frontends does not require moving files (see Section 5 below for nx2-flow's default LayeredFS behavior, which unpacks and deletes the original `.nup`).
 
 ## 2. Select the library in N Launcher
 
 1. Open hbmenu over the chosen host title by holding R.
 2. Open N Launcher.
-3. Press **− → Folder**.
-4. Select:
+3. **On first launch** (before `/switch/n-launcher/menu.cfg` exists), the UI opens in Portuguese (`Português`: `− Pasta`, `X Atualizar`, `Y Opções`) with automatic startup update checks enabled: press **L** (`Configurações` / `App settings`), switch **Idioma do menu / Language → English**, and disable automatic startup update checks.
+4. Press **− → Folder**.
+5. Select:
 
    ```text
    /nx2-flow/games/
    ```
 
-5. If the list does not update, use **X → Refresh**.
+6. If the list does not update, use **X → Refresh**.
 
 ## 3. Native Switch 2 NUP files
 
@@ -43,7 +44,7 @@ N Launcher → Direct Loader → Automatic memory
 - Do not enable random patches.
 - A title screen is not a complete success test: verify gameplay, saving, and reloading.
 
-Direct Loader does not install the game as a system title. It prepares code and a virtual RomFS from the NUP and hands control to the game's own ARM64 code.
+Direct Loader does not install the game as a system title. It prepares code and a virtual RomFS from the NUP and hands control to the game's own ARM64 code. Compressed RomFS entries > 64 MiB are unpacked on first launch into `/switch/n-launcher/content/` (in chunks up to 1 GiB) with size and SHA-256 checks: initial preparation of a large game can take several minutes and requires extra free SD space.
 
 ### Verified example
 
@@ -70,6 +71,7 @@ See [compatibility](compatibility.md) for details and tables.
 
 nx2-flow 0.8.2 can use the same `/nx2-flow/games/` folder. However, its runtime, LayeredFS behavior, fixes, memory handling, and donor restoration differ from N Launcher.
 
+- **Important for shared `.nup` files:** in nx2-flow 0.8.2, Switch 2 games default to **LayeredFS** (`Settings (−) → Starting games`). Launching a `.nup` via LayeredFS for the first time unpacks it into a game folder (requiring 2× free space during extraction) and **deletes the original `.nup`**, after which neither N Launcher Direct Loader nor `nx2-game.nro` can run it. To test a shared `.nup` in nx2-flow without unpacking and deleting the file, choose **Y → Start → With the game loader**.
 - Do not automatically transfer a launch result from one frontend to another.
 - Do not change frontend, host, and memory simultaneously.
 - After LayeredFS, reopen the corresponding launcher to finish saving and restore the donor.

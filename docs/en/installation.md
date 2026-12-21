@@ -6,13 +6,13 @@ This section describes a clean installation. If kaiHEN already launches through 
 
 ## 1. Requirements
 
-- Nintendo Switch 2: this Civ-Autoloader build supports the target console **only on FW 23.0.1**. For a stock 22.x system, first see [updating through a Switch 1](firmware-update.md); that is not part of the ESP32 installation.
+- Nintendo Switch 2: this Civ-Autoloader build supports the target console **only on FW 23.0.1**. For a stock 22.x system, first see [offline updating to 23.0.1 via Civilization VII](firmware-update.md) (documented from upstream, not tested by the author).
 - A physical Civ 7 for Switch 1, version 1.0.0.
-- ESP32-S3-DevKitC-1 N16R8: 16 MB flash and 8 MB PSRAM.
+- ESP32-S3-DevKitC-1 N16R8: 16 MB flash and 8 MB PSRAM. Use the board's **`USB`** port (USB-Serial/JTAG) for flashing, not the second `UART` / `COM` port.
 - A USB-C data cable.
-- A microSD card the console is known to read. If exFAT is unconfirmed, start with FAT32.
-- A Mac with Python 3.10+ and `esptool`.
-- Your own `prod.keys`, dumped from your **Switch 1** for the ESP32 installation. Never download or publish somebody else's keys.
+- Memory card: **microSD Express** is recommended (especially for large NUP files and decompression cache), though a regular UHS-I microSD card also works with `kaiHEN`, `hbmenu`, and the loaders even when HOS displays a system notice about Switch 2 software limits. If exFAT is unconfirmed, start with FAT32.
+- A Mac with Python 3.10+ and `esptool` 4.8+ (`brew install esptool` or inside `python3 -m venv`; Homebrew/system Python 3.12+ blocks global `pip install` under PEP 668, and `flash_prebuilt.py` uses the newer `erase-flash` / `write-flash` subcommands).
+- Your own `prod.keys`, dumped from your **Switch 1** (HOS 14.0.0+, since `flash_prebuilt.py` requires `master_key_12` in addition to `aes_kek_generation_source`, `aes_key_generation_source`, and `master_key_00`). Never download or publish somebody else's keys.
 
 See the [reference](reference.md) for pinned versions and links.
 
@@ -33,24 +33,24 @@ See the [reference](reference.md) for pinned versions and links.
    ```
 
    The autoloader reads `/kaihen/bootstrap.bin`; if it is missing, stop until you have restored a correct kaiHEN package.
-4. If needed, extract N Launcher, nx2-flow, and NS2xUSBDirect from their pinned ZIPs to the root as well.
+4. If needed, merge N Launcher, nx2-flow, and NS2xUSBDirect from their pinned ZIPs into the root as well. **macOS Finder caution:** `/switch/` already exists after step 2, so dragging a `switch` folder from another ZIP and clicking **Replace** deletes previously copied NROs or keys — hold `Option` to **Merge**, or copy with `ditto` / `rsync`.
 5. Copy your own key file to:
 
    ```text
    /switch/prod.keys
    ```
 
-6. Do not copy macOS metadata. Safely eject the card from the computer.
+6. Strip macOS metadata (`dot_clean -m "/path/to/sd-root"`) and safely eject the card from the computer.
 
 Do not extract the full Ounce firmware archive to the card: it is unnecessary for a normal installation.
 
 ## 3. Flash the ESP32-S3
 
-> A full erase removes the previous autoloader save. After reflashing, you must repeat the BOOT save-installation stage.
+> The script performs a full chip erase (`erase-flash`) on the board and writes the firmware and save templates anew. Any `XSTRIG.Civ7Save` already installed on the Switch 2 itself is untouched; repeating the BOOT save installation is needed only on initial setup or if you flashed a newer Civ-Autoloader version onto the ESP32 and want to update the save payload on the console.
 
 Extract `Civ-Autoloader-esp32-1.6.1-beta.zip` and enter the package directory. The images and `flash_prebuilt.py` must be next to each other.
 
-Find the serial port:
+Plug the cable specifically into the board's **`USB`** port (the `UART`/`COM` port enumerates as `usbserial`/`wchusbserial` and does not support `usb-reset`) and find the serial port:
 
 ```bash
 ls /dev/cu.usbmodem*
@@ -103,7 +103,7 @@ If writing has already completed with `Hash of data verified` but the board did 
 
 ### Initial persistent-save installation
 
-> **Installation replaces every Civilization VII single-player save with one `XSTRIG.Civ7Save`.** Back them up using an available method beforehand. If existing saves matter and have not been copied, do not continue.
+> **Stage 1 (one time): installation replaces every Civilization VII single-player save for the selected console user profile with one `XSTRIG.Civ7Save`.** Because a stock offline Switch 2 has no homebrew save-backup tool before kaiHEN is active, and Civ 7 saves are isolated per HOS user profile, the practical way to preserve your main account's Civ 7 progress is to create a separate local user profile on the console for Civ 7 / kaiHEN (the physical cartridge launches offline under any profile).
 
 1. Insert the prepared microSD into the Switch 2.
 2. Power the ESP32 through a Mac, charger, or power bank.
@@ -142,7 +142,7 @@ If writing has already completed with `Hash of data verified` but the board did 
 
 ### Subsequent launches
 
-After installation, the official Stage 2 is **Civ 7 → Load Game → `XSTRIG.Civ7Save`**. The save is offline and does not wait for a network after the autoloader. Do not press BOOT again: the save is already installed and the board does not need a full reflash.
+The official **Stage 2** (run once after each full console power-off) is **Civ 7 → Load Game → `XSTRIG.Civ7Save`** under the same user profile. The save runs offline and does not wait for a network after the autoloader. Do not press BOOT again: the save is already installed on the console, so neither board power nor reflashing is needed.
 
 N-Hole is not a reinstallation. It can be used as a helper idle mode if Civ 7 stalls because of an offline connectivity check: power the board, connect the console to `N-Hole`, and **do not press BOOT**. After a full console power cycle, Stage 2 runs again.
 
@@ -150,8 +150,8 @@ N-Hole is not a reinstallation. It can be used as a helper idle mode if Civ 7 st
 
 1. Hold **R** before launching the chosen installed game.
 2. Keep holding R until hbmenu appears.
-3. If the game itself opens, close it and retry.
-4. If the first launch only captured policy, repeat the launch with R.
+3. If the normal game opens instead of hbmenu, close it and retry while holding **R**: on a title's first launch in a kaiHEN session, kaiHEN may only read and cache its `NPDM` (policy), and the second attempt will intercept into hbmenu.
+4. Keep holding **R** until the hbmenu screen itself appears.
 
 For N Launcher Direct Loader, the title over which hbmenu is opened becomes the host process.
 

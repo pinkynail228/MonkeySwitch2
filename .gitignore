@@ -25,6 +25,10 @@ keys.bin
 *.nca
 *.ncz
 
+# Python cache
+__pycache__/
+*.py[cod]
+
 # Private working data, if copied into the repository
 /downloads/
 /staging/

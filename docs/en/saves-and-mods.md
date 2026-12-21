@@ -52,16 +52,18 @@ Do not enlarge or edit donor saves manually.
 ```
 
 - `romfs` contains replacement resources, text, and other data files;
-- `exefs/*.ips` and `*.ips32` are code patches tied to a version and Build ID.
+- `exefs/*.ips` and `*.ips32` are code patches tied to a version and module `Build ID` (you can inspect the `Build ID` in `/switch/n-launcher/logs/` launch logs or NSO metadata).
 
-## 4. nx2-flow mods
+Individual mods are toggled on the highlighted title via **Y → Mods**; the language reported to Switch 2 (`.nup`) games independently of the console UI language can be overridden in **L → Game language (Switch 2)**.
+
+## 4. nx2-flow mods and kaiHEN global LayeredFS
 
 ```text
 /nx2-flow/<title-id>/modsets/<mod-name>/
 /nx2-flow/<title-id>/exefs_patches/<patch-name>/<build-id>.ips
 ```
 
-Use the structure for your specific nx2-flow version; do not mix frontend layouts without a reason.
+`kaiHEN 20261208.1` also includes a global LayeredFS for installed titles and cartridges at `/kaihen/contents/<folder-id>/romfs/` and `/kaihen/exefs_patches/<patch-name>/<build-id>.ips` (for Switch 2 and Switch 2 Edition titles, `folder-id` starts with `04...000`; `/kaihen/layeredfs/status.txt` shows the folder read on the last launch). Stick to the layout of one chosen launch path and never duplicate the same mod simultaneously in `/kaihen/contents/` and inside N Launcher / nx2-flow mod folders.
 
 ## 5. Installing a translation
 

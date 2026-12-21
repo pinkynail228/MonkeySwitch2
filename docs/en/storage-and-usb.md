@@ -12,13 +12,13 @@ has_exfat=1
 0x0400000000000819 (FAT32) present
 ```
 
-Therefore, `nx2-exfat-installer` was not run. Preparing and validating a payload is not equivalent to testing its installation on a console.
+Therefore, the installation mode of `nx2-exfat-installer` was not run. Preparing and validating a payload is not equivalent to testing its installation on a console.
 
 For another console:
 
-1. Obtain read-only exFAT support diagnostics.
+1. Obtain read-only exFAT support diagnostics: in `NX2 Local Updater AIO 1.0.1`, launching `nx2-exfat-installer.nro` from hbmenu immediately prints `has_exfat`, `0x040000000000081b`, and `0x0400000000000819` on screen (and logs them to `/nx2_exfat_installer.log`) without modifying the system. Exit immediately with **`+`** **without pressing `A` or `X`**.
 2. If `has_exfat=1` and the corresponding components are present, the installer is unnecessary.
-3. If exFAT is absent on a stock 22.x system, first use the separately documented [update route to 23.0.1](firmware-update.md). An upstream `nx2-exfat-installer` exists for kaiHEN, but its use was not verified here. Do not treat a prepared minimal payload as a universal tested recipe.
+3. If exFAT is absent on a stock 22.x system, first use the separately documented [update route to 23.0.1](firmware-update.md). An upstream installation mode exists in `nx2-exfat-installer.nro` for kaiHEN, but its use was not verified here. Do not treat a prepared minimal payload as a universal tested recipe.
 4. Before formatting, prepare a backup and a FAT32 rollback path.
 
 ## 2. Formatting a card on macOS
@@ -26,7 +26,12 @@ For another console:
 > This operation destroys data on the selected partition. Never reuse a disk identifier from a previous session, screenshot, or somebody else's guide.
 
 1. Fully power off the Switch 2 and connect the card to the Mac.
-2. Copy the working files to a temporary backup while excluding macOS metadata. A ready-made list is provided at [`tools/sd-sync-excludes.txt`](../../tools/sd-sync-excludes.txt).
+2. Copy the working files to a temporary backup while excluding macOS metadata. A ready-made exclude list is provided at [`tools/sd-sync-excludes.txt`](../../tools/sd-sync-excludes.txt):
+
+   ```bash
+   rsync -av --exclude-from="tools/sd-sync-excludes.txt" "/path/to/sd-root/" "/path/to/sd-backup/"
+   ```
+
 3. Verify the copy by paths, sizes, and SHA-256 hashes.
 4. Identify the external disk again:
 
@@ -43,7 +48,7 @@ For another console:
    diskutil eraseVolume ExFAT SWITCH2 /dev/diskXsY
    ```
 
-7. Restore the working files without metadata and verify the result.
+7. Restore the working files with the same `--exclude-from="tools/sd-sync-excludes.txt"`, clean any `._*` AppleDouble files (`dot_clean -m "/path/to/sd-root"`), and verify the result.
 8. Safely eject the **whole physical disk**, not only the partition:
 
    ```bash
@@ -76,7 +81,7 @@ Version **0.6.1-RC1** should appear on the console. This is a prerelease; do not
 4. Wait for `Connected`; the reference configuration also displayed `SuperSpeed USB connection`.
 5. Do not close the application, remove the card, or power off the console during a transfer.
 
-The Mac needs libmtp utilities. OpenMTP may be installed as a GUI, but the reproducible primary method is the CLI.
+Install `libmtp` utilities on the Mac (`brew install libmtp`). `OpenMTP` may be installed as a GUI, but the reproducible primary method is the CLI. Before running `mtp-*` commands, close `OpenMTP`, `Android File Transfer`, `Photos`, and `Image Capture`: macOS claims a USB MTP interface exclusively per process.
 
 ```bash
 LANG=en_US.UTF-8 mtp-detect
@@ -120,6 +125,8 @@ For large games:
 - do not download tens of gigabytes back merely for SHA-256.
 
 For small critical NRO files, a round trip is reasonable: download using a fresh FILE_ID and compare SHA-256 with the source.
+
+When planning free card space, account for N Launcher unpacking compressed RomFS entries > 64 MiB on first launch into `/switch/n-launcher/content/` (up to 1 GiB chunks): leave substantial headroom beyond the raw `.nup` size. Deleting a `.nup` from `/nx2-flow/games/` over MTP does not automatically remove its cached data under `/switch/n-launcher/content/`.
 
 A file visible in the menu does not prove that it launches correctly. Launch, save, and reload must be tested separately.
 

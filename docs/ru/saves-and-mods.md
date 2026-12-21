@@ -52,16 +52,18 @@ N Launcher Direct Loader перенаправляет сохранения в о
 ```
 
 - `romfs` — заменяемые ресурсы, тексты и другие файлы данных;
-- `exefs/*.ips` и `*.ips32` — патчи кода, привязанные к версии и Build ID.
+- `exefs/*.ips` и `*.ips32` — патчи кода, привязанные к версии и `Build ID` модуля (проверить `Build ID` можно в журналах запуска `/switch/n-launcher/logs/` или метаданных NSO).
 
-## 4. Моды nx2-flow
+Включение и отключение отдельных модов выполняется на выбранной игре через **Y → Mods**; переопределить язык, сообщаемый Switch 2 (`.nup`) играм независимо от языка системы, можно в **L → Game language (Switch 2)**.
+
+## 4. Моды nx2-flow и глобальный LayeredFS в kaiHEN
 
 ```text
 /nx2-flow/<title-id>/modsets/<mod-name>/
 /nx2-flow/<title-id>/exefs_patches/<patch-name>/<build-id>.ips
 ```
 
-Используйте структуру конкретной версии nx2-flow; не смешивайте схемы разных frontend без необходимости.
+У самого `kaiHEN 20261208.1` также есть глобальный LayeredFS для установленных игр и картриджей: `/kaihen/contents/<folder-id>/romfs/` и `/kaihen/exefs_patches/<patch-name>/<build-id>.ips` (для Switch 2 и Switch 2 Edition `folder-id` начинается с `04...000`; фактическую папку последнего запуска показывает `/kaihen/layeredfs/status.txt`). Используйте структуру одного выбранного способа запуска и не дублируйте один и тот же мод одновременно в `/kaihen/contents/` и в папках модов N Launcher / nx2-flow.
 
 ## 5. Установка перевода
 

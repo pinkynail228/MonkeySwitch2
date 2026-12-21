@@ -16,7 +16,7 @@ Record the state and error first. Do not start by reflashing the ESP32, formatti
 
 Look for `N-Hole` in the open Wi-Fi network list, not among Civ 7 rooms.
 
-1. Check board power and the USB cable.
+1. Check board power and the USB cable (when flashing or inspecting via `esptool` on a Mac, the cable must plug into the **`USB`** port on the ESP32-S3-DevKitC-1, not `UART`/`COM`).
 2. According to the official troubleshooting guide, missing N-Hole usually means the board remained in download mode: press RESET once.
 3. If flashing has just finished in no-reset mode, also press RESET once.
 4. On the Switch 2, open `System Settings → Internet` and select `N-Hole`; no password is required.
@@ -63,10 +63,9 @@ After a normal exit without a crash, no preliminary donor launch is needed: simp
 
 ## Holding R opens the normal game
 
-1. Close the game.
-2. Hold R before launching again.
-3. Keep holding R until hbmenu appears.
-4. If the first launch only captured policy, repeat with R.
+1. Close the opened game.
+2. Hold **R** before launching again and keep holding it until hbmenu appears.
+3. If this was the title's first launch after booting kaiHEN, that behavior is expected: kaiHEN first reads and caches the title's `NPDM` (policy), letting the game start normally once, and intercepts the second **R** launch into hbmenu.
 
 Do not change the entry point or component versions at the same time.
 
@@ -96,9 +95,9 @@ First return to Automatic memory, disable mods, and use a documented host. If yo
 
 ## The MTP device is not detected
 
-1. Confirm that NS2xUSBDirect is open and reports a connection.
-2. Check the USB data cable.
-3. Reconnect the cable or reopen USBDirect.
+1. Close macOS applications that claim the USB MTP interface exclusively (`OpenMTP`, `Android File Transfer`, `Photos`, `Image Capture`).
+2. Confirm that NS2xUSBDirect is open on the console and reports `Connected`.
+3. Check the USB data cable, reconnect the cable, or reopen USBDirect.
 4. Retry:
 
    ```bash

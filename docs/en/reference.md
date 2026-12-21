@@ -64,6 +64,8 @@ A hash confirms the integrity of a specific file; it does not guarantee safety o
 - [SwitchBrew NPDM](https://switchbrew.org/wiki/NPDM)
 - [SwitchBrew NCA](https://switchbrew.org/wiki/NCA)
 
+Note on `NS2xUSBDirect 0.6.1-RC1`: this is a standalone Switch 2 MTP transfer prerelease package (distributed separately from `NS2xZilla`); verify the archive and `NS2xUSBDirect.nro` strictly against the pinned SHA-256 hashes in Sections 2 and 3.
+
 ## 5. Verification boundaries
 
 ### Verified on the reference configuration
@@ -79,7 +81,7 @@ A hash confirms the integrity of a specific file; it does not guarantee safety o
 ### Not verified as a general procedure
 
 - installing exFAT on a system where support was initially absent;
-- locally performing the 22.x → 23.0.1 update through a Switch 1: the 22.5.0 confirmation belongs to upstream;
+- locally performing the 22.x → 23.0.1 offline update via Civilization VII (the Linux `PC_SERVER`, CFW Switch 1, and third-party ESP32-S3 wrapper routes were not tested by the guide author; the 22.5.0 → 23.0.1 confirmation belongs to upstream);
 - launching every listed game and host combination;
 - any newer component versions;
 - every Switch 1 update, DLC, and donor;
